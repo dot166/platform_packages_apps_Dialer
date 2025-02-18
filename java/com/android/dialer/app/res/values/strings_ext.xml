@@ -105,5 +105,6 @@
     <string name="call_recording_auto_record_contacts_permission_settings_message">Automatic call recording needs contacts access.</string>
     <string name="call_via">Call via</string>
     <string name="call_via_dialog_title">Call via\u2026</string>
+    <string name="action_menu_helplines">Helplines</string>
 
 </resources>

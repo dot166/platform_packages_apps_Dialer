@@ -189,6 +189,7 @@ RES_DIRS = [
     "java/com/android/dialer/enrichedcall/simulator/res",
     "java/com/android/dialer/glidephotomanager/impl/res",
     "java/com/android/dialer/historyitemactions/res",
+    "java/com/android/dialer/helplines/res",
     "java/com/android/dialer/interactions/res",
     "java/com/android/dialer/lettertile/res",
     "java/com/android/dialer/main/impl/bottomnav/res",
@@ -328,6 +329,7 @@ java_defaults {
         "volley",
         "zxing-core-1.7",
         "com.android.internal.telephony.flags.telephony-flags-aconfig-java-export",
+        "org.lineageos.lib.phone",
     ],
     libs: [
         "auto_value_annotations",
