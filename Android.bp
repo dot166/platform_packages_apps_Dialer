@@ -329,7 +329,7 @@ java_defaults {
         "volley",
         "zxing-core-1.7",
         "com.android.internal.telephony.flags.telephony-flags-aconfig-java-export",
-        "org.lineageos.lib.phone",
+        "libPhone2",
     ],
     libs: [
         "auto_value_annotations",

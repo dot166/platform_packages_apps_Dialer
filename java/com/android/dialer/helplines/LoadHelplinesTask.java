@@ -23,8 +23,8 @@ import android.telephony.SubscriptionInfo;
 import android.telephony.SubscriptionManager;
 import android.util.Log;
 
-import org.lineageos.lib.phone.SensitivePhoneNumbers;
-import org.lineageos.lib.phone.spn.Item;
+import io.github.dot166.libphone2.SensitivePhoneNumbers;
+import io.github.dot166.libphone2.spn.Item;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -33,16 +33,15 @@ import java.util.List;
 public class LoadHelplinesTask extends AsyncTask<Void, Integer, List<HelplineItem>> {
 
     @NonNull
-    private final Resources mResources;
+    private final Context mContext;
     @NonNull
     private final SubscriptionManager mSubManager;
     @NonNull
     private final Callback mCallback;
 
-    LoadHelplinesTask(@NonNull Resources resources, @NonNull SubscriptionManager subManager,
-                      @NonNull Callback callback) {
-        mResources = resources;
-        mSubManager = subManager;
+    LoadHelplinesTask(@NonNull Context context, @NonNull Callback callback) {
+        mContext = context;
+        mSubManager = context.getSystemService(SubscriptionManager.class);
         mCallback = callback;
     }
 
@@ -57,7 +56,7 @@ public class LoadHelplinesTask extends AsyncTask<Void, Integer, List<HelplineIte
         List<SubscriptionInfo> subList = getSubscriptionInfos();
         if (subList != null) {
             String localeCountryIso =
-                    mResources.getConfiguration().locale.getCountry().toLowerCase();
+                    mContext.getResources().getConfiguration().locale.getCountry().toLowerCase();
             List<String> alreadyProcessedMccs = new ArrayList<>();
             for (SubscriptionInfo subInfo : subList) {
                 String subCountryIso = subInfo.getCountryIso();
@@ -71,12 +70,11 @@ public class LoadHelplinesTask extends AsyncTask<Void, Integer, List<HelplineIte
                 }
                 alreadyProcessedMccs.add(mcc);
 
-                SensitivePhoneNumbers spn = SensitivePhoneNumbers.getInstance();
-                ArrayList<Item> pns = spn.getSensitivePnInfosForMcc(mcc);
+                ArrayList<Item> pns = (new SensitivePhoneNumbers()).getSensitivePnInfosForMcc(mContext, mcc);
                 int numPns = pns.size();
                 for (int i = 0; i < numPns; i++) {
                     Item item = pns.get(i);
-                    helplineList.add(new HelplineItem(mResources, item,
+                    helplineList.add(new HelplineItem(mContext.getResources(), item,
                             addCountryCode ? subCountryIso : ""));
                     publishProgress(Math.round(i * 100 / numPns / subList.size()));
                 }
