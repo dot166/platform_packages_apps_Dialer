@@ -328,7 +328,7 @@ java_defaults {
         "libprotobuf-java-lite",
         "volley",
         "zxing-core-1.7",
-        "org.lineageos.lib.phone",
+        "libPhone2",
     ],
     libs: [
         "auto_value_annotations",
